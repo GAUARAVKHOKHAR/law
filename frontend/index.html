@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Legal Intelligence System</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ===================== -->
+<!-- SIDEBAR -->
+<!-- ===================== -->
+
+<div class="sidebar">
+
+<h2>⚖ Legal AI</h2>
+
+<ul>
+
+<li onclick="showSection('chat-section')">💬 Legal Chat</li>
+
+<li onclick="showSection('case-section')">📊 Case Analysis</li>
+
+<li onclick="showSection('fir-section')">📝 FIR Generator</li>
+
+<li onclick="showSection('judgment-section')">📄 Judgment Summarizer</li>
+
+<li onclick="showSection('sections-section'); loadSections()">⚖ Legal Sections</li>
+
+<li onclick="showSection('history-section')">🕒 Chat History</li>
+
+</ul>
+
+</div>
+
+
+<!-- ===================== -->
+<!-- MAIN CONTENT -->
+<!-- ===================== -->
+
+<div class="main">
+
+<!-- ===================== -->
+<!-- CHAT SECTION -->
+<!-- ===================== -->
+
+<div id="chat-section" class="content-section">
+
+<h2>AI Legal Chatbot</h2>
+
+<div id="chat-box" class="chat-box"></div>
+
+<div class="input-area">
+
+<input
+id="user-input"
+placeholder="Ask a legal question (e.g., punishment for theft)"
+onkeypress="handleKey(event)"
+>
+
+<button onclick="sendMessage()">Send</button>
+
+<button onclick="startVoice()">🎤</button>
+
+</div>
+
+</div>
+
+
+<!-- ===================== -->
+<!-- CASE ANALYSIS -->
+<!-- ===================== -->
+
+<div id="case-section" class="content-section" style="display:none">
+
+<h2>Case Analysis</h2>
+
+<textarea
+id="case-input"
+placeholder="Describe the legal situation..."
+></textarea>
+
+<br>
+
+<button onclick="analyzeCase()">Analyze Case</button>
+
+<div id="case-result"></div>
+
+</div>
+
+
+<!-- ===================== -->
+<!-- FIR GENERATOR -->
+<!-- ===================== -->
+
+<div id="fir-section" class="content-section" style="display:none">
+
+<h2>FIR Generator</h2>
+
+<input id="fir-name" placeholder="Name">
+
+<input id="fir-address" placeholder="Address">
+
+<textarea
+id="fir-incident"
+placeholder="Describe incident"
+></textarea>
+
+<br>
+
+<button onclick="generateFIR()">Generate FIR</button>
+
+<button onclick="downloadFIR()">Download PDF</button>
+
+<pre id="fir-output"></pre>
+
+</div>
+
+
+<!-- ===================== -->
+<!-- JUDGMENT SUMMARIZER -->
+<!-- ===================== -->
+
+<div id="judgment-section" class="content-section" style="display:none">
+
+<h2>Judgment Summarizer</h2>
+
+<textarea
+id="judgment-text"
+placeholder="Paste court judgment..."
+></textarea>
+
+<br>
+
+<button onclick="summarizeJudgment()">Summarize</button>
+
+<pre id="summary-result"></pre>
+
+</div>
+
+
+<!-- ===================== -->
+<!-- LEGAL SECTIONS -->
+<!-- ===================== -->
+
+<div id="sections-section" class="content-section" style="display:none">
+
+<h2>Legal Sections</h2>
+
+<div id="sections-box"></div>
+
+</div>
+
+
+<!-- ===================== -->
+<!-- CHAT HISTORY -->
+<!-- ===================== -->
+
+<div id="history-section" class="content-section" style="display:none">
+
+<h2>Chat History</h2>
+
+<div id="history-box"></div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
